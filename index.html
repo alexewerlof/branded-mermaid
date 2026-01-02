@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>Branded Mermaid</title>
+</head>
+<body>
+    <button id="toggleBtn">Minimize</button>
+    <div id="app">
+        <div id="editorPane">
+            <textarea id="source" spellcheck="false">graph TD; A-->B;</textarea>
+            <div id="error"></div>
+        </div>
+        <div id="resizer"></div>
+        <div id="previewPane">
+            <div id="graphDiv"></div>
+        </div>
+    </div>
+    <script type="module" src="index.js"></script>
+</body>
+</html>

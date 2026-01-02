@@ -1,0 +1,121 @@
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.12.2/+esm'
+
+const colors = {
+    primary: '#FFBC52',
+    primaryLighter: '#FFD699',
+    secondary: '#47A9FF',
+    background: '#001426',
+    backgroundLighter: '#001B33',
+    backgroundDarker: '#000C17',
+    foreground: '#FFF5E6',
+    green: '#1BC554',
+    red: '#F86262',
+    pink: '#F2699E',
+    purple: '#B469F2',
+}
+
+mermaid.initialize({
+    startOnLoad: false,
+    // https://mermaid.ai/open-source/config/theming.html
+    theme: "base",
+    themeVariables: {
+        fontFamily: '"Alata", sans-serif',
+        darkMode: true,
+        background: colors.backgroundLighter,
+        mainBkg: colors.primary,
+        mainTextColor: colors.background,
+        primaryColor: colors.primary,
+        primaryTextColor: colors.background,
+        primaryBorderColor: colors.primaryLighter,
+        secondaryColor: colors.secondary,
+        secondaryTextColor: colors.foreground,
+        secondaryBorderColor: colors.secondary,
+        tertiaryColor: colors.backgroundLighter,
+        tertiaryTextColor: colors.foreground,
+        tertiaryBorderColor: colors.purple,
+        lineColor: colors.primary,
+        textColor: colors.foreground,
+        nodeBkg: colors.primary,
+        nodeBorder: colors.primaryLighter,
+        nodeTextColor: colors.background,
+        clusterBkg: colors.backgroundLighter,
+        clusterBorder: colors.purple,
+        defaultBkg: colors.backgroundLighter,
+        titleColor: colors.foreground,
+        edgeLabelBackground: colors.backgroundLighter,
+        actorBkg: colors.primary,
+        actorBorder: colors.primaryLighter,
+        actorTextColor: colors.background,
+        actorLineColor: colors.foreground,
+        signalColor: colors.foreground,
+        signalTextColor: colors.foreground,
+    }
+});
+
+const source = document.getElementById('source');
+const errorDiv = document.getElementById('error');
+const graphDiv = document.getElementById('graphDiv');
+const toggleBtn = document.getElementById('toggleBtn');
+const editorPane = document.getElementById('editorPane');
+const resizer = document.getElementById('resizer');
+
+const render = async () => {
+    const code = source.value;
+    try {
+        await mermaid.parse(code);
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+        
+        const { svg } = await mermaid.render('mermaid-svg', code);
+        graphDiv.innerHTML = svg;
+    } catch (e) {
+        errorDiv.style.display = 'block';
+        let msg = e.message;
+        if (e.hash && e.hash.loc) {
+            msg = `Error at line ${e.hash.loc.first_line}, column ${e.hash.loc.first_column}:\n` + msg;
+        }
+        errorDiv.textContent = msg;
+    }
+};
+
+source.addEventListener('input', render);
+
+source.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = source.selectionStart;
+        const end = source.selectionEnd;
+
+        source.value = source.value.substring(0, start) + '\t' + source.value.substring(end);
+
+        source.selectionStart = source.selectionEnd = start + 1;
+        render();
+    }
+});
+
+toggleBtn.addEventListener('click', () => {
+    editorPane.classList.toggle('collapsed');
+    toggleBtn.textContent = editorPane.classList.contains('collapsed') ? 'Edit' : 'Minimize';
+});
+
+let isResizing = false;
+
+resizer.addEventListener('mousedown', (e) => {
+    isResizing = true;
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+});
+
+document.addEventListener('mousemove', (e) => {
+    if (!isResizing) return;
+    editorPane.style.width = `${e.clientX}px`;
+});
+
+document.addEventListener('mouseup', () => {
+    isResizing = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+});
+
+// Initial render
+render();
