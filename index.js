@@ -1,5 +1,8 @@
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.12.2/+esm'
 
+const SAVED_INPUT_KEY = 'mermaid-code';
+const EXAMPLE = 'graph TD; A-->B;'
+
 const colors = {
     primary: '#FFBC52',
     primaryLighter: '#FFD699',
@@ -64,6 +67,7 @@ const resizer = document.getElementById('resizer');
 
 const render = async () => {
     const code = source.value;
+    localStorage.setItem(SAVED_INPUT_KEY, code);
     try {
         await mermaid.parse(code);
         errorDiv.style.display = 'none';
@@ -89,9 +93,9 @@ source.addEventListener('keydown', (e) => {
         const start = source.selectionStart;
         const end = source.selectionEnd;
 
-        source.value = source.value.substring(0, start) + '\t' + source.value.substring(end);
+        source.value = source.value.substring(0, start) + '    ' + source.value.substring(end);
 
-        source.selectionStart = source.selectionEnd = start + 1;
+        source.selectionStart = source.selectionEnd = start;
         render();
     }
 });
@@ -119,6 +123,13 @@ document.addEventListener('mouseup', () => {
     document.body.style.cursor = '';
     document.body.style.userSelect = '';
 });
+
+const savedInput = localStorage.getItem(SAVED_INPUT_KEY);
+if (savedInput) {
+    source.value = savedInput;
+} else {
+    source.value = EXAMPLE;
+}
 
 // Initial render
 render();
