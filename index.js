@@ -2,6 +2,7 @@ import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.12.2/+esm'
 
 const SAVED_INPUT_KEY = 'mermaid-code';
 const EXAMPLE = 'graph TD; A-->B;'
+const INDENTATION = '    ';
 
 const colors = {
     primary: '#FFBC52',
@@ -94,11 +95,52 @@ source.addEventListener('keydown', (e) => {
         e.preventDefault();
         const start = source.selectionStart;
         const end = source.selectionEnd;
+        const value = source.value;
+        const lineStart = value.lastIndexOf('\n', start - 1) + 1;
+        let effectiveEnd = end;
+        if (end > start && value.charAt(end - 1) === '\n') {
+            effectiveEnd = end - 1;
+        }
+        const lineEnd = value.indexOf('\n', effectiveEnd);
+        const endLinePos = lineEnd === -1 ? value.length : lineEnd;
 
-        source.value = source.value.substring(0, start) + '    ' + source.value.substring(end);
+        if (e.shiftKey) {
+            const linesText = value.substring(lineStart, endLinePos);
+            const lines = linesText.split('\n');
+            let modified = false;
+            const newLines = lines.map(line => {
+                if (line.startsWith(INDENTATION)) {
+                    modified = true;
+                    return line.substring(INDENTATION.length);
+                }
+                return line;
+            });
 
-        source.selectionStart = source.selectionEnd = start;
-        render();
+            if (modified) {
+                const newText = newLines.join('\n');
+                source.value = value.substring(0, lineStart) + newText + value.substring(endLinePos);
+                if (start === end) {
+                    source.selectionStart = source.selectionEnd = Math.max(lineStart, start - INDENTATION.length);
+                } else {
+                    source.selectionStart = lineStart;
+                    source.selectionEnd = lineStart + newText.length;
+                }
+                render();
+            }
+        } else if (start !== end && value.substring(start, end).includes('\n')) {
+            const linesText = value.substring(lineStart, endLinePos);
+            const lines = linesText.split('\n');
+            const newLines = lines.map(line => INDENTATION + line);
+            const newText = newLines.join('\n');
+            source.value = value.substring(0, lineStart) + newText + value.substring(endLinePos);
+            source.selectionStart = lineStart;
+            source.selectionEnd = lineStart + newText.length;
+            render();
+        } else {
+            source.value = value.substring(0, start) + INDENTATION + value.substring(end);
+            source.selectionStart = source.selectionEnd = start + INDENTATION.length;
+            render();
+        }
     }
 });
 
