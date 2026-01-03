@@ -50,7 +50,7 @@ mermaid.initialize({
         edgeLabelBackground: colors.backgroundLighter,
         actorBkg: colors.primary,
         actorBorder: colors.primaryLighter,
-        actorTextColor: colors.background,
+        actorTextColor: colors.primary,
         signalColor: colors.foreground,
         signalTextColor: colors.foreground,
         loopTextColor: colors.purple,
