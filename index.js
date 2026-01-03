@@ -1,4 +1,5 @@
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.12.2/+esm'
+import pako from 'https://cdn.jsdelivr.net/npm/pako@2.1.0/+esm'
 
 const SAVED_INPUT_KEY = 'mermaid-code';
 const EXAMPLE = 'graph TD; A-->B;'
@@ -91,9 +92,39 @@ EXAMPLES.forEach(example => {
     examplesSelect.appendChild(option);
 });
 
+const uint8ToBase64 = (u8Arr) => {
+    const CHUNK_SIZE = 0x8000;
+    let index = 0;
+    let length = u8Arr.length;
+    let result = '';
+    while (index < length) {
+        result += String.fromCharCode.apply(null, u8Arr.subarray(index, Math.min(index + CHUNK_SIZE, length)));
+        index += CHUNK_SIZE;
+    }
+    return btoa(result).replace(/\+/g, '-').replace(/\//g, '_');
+};
+
+const serialize = (code) => {
+    const data = new TextEncoder().encode(code);
+    const compressed = pako.deflate(data, { level: 9 });
+    return uint8ToBase64(compressed);
+};
+
+const deserialize = (state) => {
+    const str = atob(state.replace(/-/g, '+').replace(/_/g, '/'));
+    const len = str.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+        bytes[i] = str.charCodeAt(i);
+    }
+    const data = pako.inflate(bytes);
+    return new TextDecoder().decode(data);
+};
+
 async function render() {
     const code = source.value;
     localStorage.setItem(SAVED_INPUT_KEY, code);
+    window.location.hash = `pako:${serialize(code)}`;
     try {
         await mermaid.parse(code);
         errorDiv.style.display = 'none';
@@ -225,11 +256,36 @@ document.addEventListener('mouseup', () => {
 });
 
 const savedInput = localStorage.getItem(SAVED_INPUT_KEY);
-if (savedInput) {
-    source.value = savedInput;
-} else {
-    source.value = EXAMPLE;
+let initialCode = EXAMPLE;
+
+if (window.location.hash.startsWith('#pako:')) {
+    try {
+        const hash = window.location.hash.substring(6);
+        const decoded = deserialize(hash);
+        let code = decoded;
+        try {
+            const json = JSON.parse(decoded);
+            if (json.code) code = json.code;
+        } catch {}
+
+        if (savedInput && savedInput !== code) {
+            if (confirm('Load diagram from URL? This will overwrite your local changes.')) {
+                initialCode = code;
+            } else {
+                initialCode = savedInput;
+            }
+        } else {
+            initialCode = code;
+        }
+    } catch (e) {
+        console.error('Failed to decode URL hash', e);
+        if (savedInput) initialCode = savedInput;
+    }
+} else if (savedInput) {
+    initialCode = savedInput;
 }
+
+source.value = initialCode;
 
 // Initial render
 render();
