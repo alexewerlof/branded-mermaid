@@ -41,13 +41,14 @@ mermaid.initialize({
         lineColor: colors.primary,
         textColor: colors.foreground,
         nodeBkg: colors.primary,
-        nodeBorder: colors.primaryLighter,
+        nodeBorder: colors.primary,
         nodeTextColor: colors.background,
         clusterBkg: colors.backgroundLighter,
         clusterBorder: colors.purple,
         defaultBkg: colors.backgroundLighter,
         titleColor: colors.foreground,
         edgeLabelBackground: colors.backgroundLighter,
+        /* Sequence diagrams */
         actorBkg: colors.primary,
         actorBorder: colors.primaryLighter,
         signalColor: colors.foreground,
@@ -55,6 +56,13 @@ mermaid.initialize({
         loopTextColor: colors.purple,
         labelBoxBorderColor: colors.purple,
         labelBoxBkgColor: colors.purple,
+        /* Notes */
+        noteBkgColor: colors.purple,
+        noteTextColor: colors.background,
+        noteBorderColor: colors.purple,
+        /* Error messages */
+        errorBkgColor: colors.red,
+        errorTextColor: colors.primary,
     }
 });
 
