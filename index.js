@@ -63,6 +63,7 @@ const errorDiv = document.getElementById('error');
 const graphDiv = document.getElementById('graphDiv');
 const toggleBtn = document.getElementById('toggleBtn');
 const editorPane = document.getElementById('editorPane');
+const pasteBtn = document.getElementById('pasteBtn');
 const resizer = document.getElementById('resizer');
 
 const render = async () => {
@@ -103,6 +104,16 @@ source.addEventListener('keydown', (e) => {
 toggleBtn.addEventListener('click', () => {
     editorPane.classList.toggle('collapsed');
     toggleBtn.textContent = editorPane.classList.contains('collapsed') ? 'Edit' : 'Minimize';
+});
+
+pasteBtn.addEventListener('click', async () => {
+    try {
+        const text = await navigator.clipboard.readText();
+        source.value = text;
+        render();
+    } catch (err) {
+        console.error('Failed to read clipboard contents: ', err);
+    }
 });
 
 let isResizing = false;
