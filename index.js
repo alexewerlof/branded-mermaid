@@ -8,8 +8,9 @@ const colors = {
     backgroundLighter: '#001B33',
     backgroundDarker: '#000C17',
     foreground: '#FFF5E6',
-    green: '#1BC554',
     red: '#F86262',
+    green: '#1BC554',
+    blue: '#47A9FF',
     pink: '#F2699E',
     purple: '#B469F2',
 }
@@ -26,9 +27,9 @@ mermaid.initialize({
         mainTextColor: colors.background,
         primaryColor: colors.primary,
         primaryTextColor: colors.background,
-        primaryBorderColor: colors.primaryLighter,
+        primaryBorderColor: colors.primary,
         secondaryColor: colors.secondary,
-        secondaryTextColor: colors.foreground,
+        secondaryTextColor: colors.background,
         secondaryBorderColor: colors.secondary,
         tertiaryColor: colors.backgroundLighter,
         tertiaryTextColor: colors.foreground,
@@ -46,9 +47,11 @@ mermaid.initialize({
         actorBkg: colors.primary,
         actorBorder: colors.primaryLighter,
         actorTextColor: colors.background,
-        actorLineColor: colors.foreground,
         signalColor: colors.foreground,
         signalTextColor: colors.foreground,
+        loopTextColor: colors.purple,
+        labelBoxBorderColor: colors.purple,
+        labelBoxBkgColor: colors.purple,
     }
 });
 
