@@ -7,15 +7,18 @@
     <title>Branded Mermaid</title>
 </head>
 <body>
-    <button id="toggleBtn">Minimize</button>
     <div id="app">
         <div id="editorPane">
-            <button id="pasteBtn">Paste</button>
+            <div class="button-bar">
+                <button id="minimizeBtn">Minimize</button>
+                <button id="pasteBtn">Paste</button>
+            </div>
             <textarea id="source" spellcheck="false"></textarea>
             <div id="error"></div>
         </div>
         <div id="resizer"></div>
         <div id="previewPane">
+            <button id="expandBtn" style="display: none;">Edit</button>
             <div id="graphDiv"></div>
         </div>
     </div>
