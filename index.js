@@ -3,6 +3,12 @@ import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.12.2/+esm'
 const SAVED_INPUT_KEY = 'mermaid-code';
 const EXAMPLE = 'graph TD; A-->B;'
 const INDENTATION = '    ';
+const EXAMPLES = [
+    'sequence',
+    'flowchart',
+    'entity',
+    'sankey',
+]
 
 const colors = {
     primary: '#FFBC52',
@@ -74,6 +80,16 @@ const expandBtn = document.getElementById('expandBtn');
 const editorPane = document.getElementById('editorPane');
 const pasteBtn = document.getElementById('pasteBtn');
 const resizer = document.getElementById('resizer');
+const examplesSelect = document.getElementById('examples');
+const loadExampleBtn = document.getElementById('loadExampleBtn');
+
+examplesSelect.innerHTML = '';
+EXAMPLES.forEach(example => {
+    const option = document.createElement('option');
+    option.value = example;
+    option.textContent = example;
+    examplesSelect.appendChild(option);
+});
 
 async function render() {
     const code = source.value;
@@ -172,6 +188,20 @@ pasteBtn.addEventListener('click', async () => {
         render();
     } catch (err) {
         console.error('Failed to read clipboard contents: ', err);
+    }
+});
+
+loadExampleBtn.addEventListener('click', async () => {
+    if (confirm('Are you sure you want to load a new example? Your current changes will be lost.')) {
+        try {
+            const response = await fetch(`examples/${examplesSelect.value}.mmd`);
+            if (!response.ok) throw new Error('Failed to load example');
+            const text = await response.text();
+            source.value = text;
+            render();
+        } catch (err) {
+            console.error('Failed to load example: ', err);
+        }
     }
 });
 

@@ -1,0 +1,65 @@
+flowchart TD
+    %% ---------------------------------------------------------
+    %% Comprehensive Mermaid Flowchart Example
+    %% Covers: Shapes, Edges, Subgraphs, Styling, and Interaction
+    %% ---------------------------------------------------------
+
+    %% --- Node Shapes ---
+    start([Start]) --> process[Process Block]
+    process --> subroutine[[Subroutine]]
+    subroutine --> db[(Database)]
+    db --> circle((Circle))
+    circle --> asymmetric>Asymmetric Shape]
+    asymmetric --> rhombus{Decision?}
+    rhombus --> hexagon{{Hexagon}}
+    hexagon --> parallelogram[/Input/Output/]
+    parallelogram --> trapezoid[\Trapezoid/]
+
+    %% --- Edge Types ---
+    rhombus -- Yes --> result1[Result 1]
+    rhombus -- No --> result2[Result 2]
+    
+    result1 -.->|Dotted Link| end1([End 1])
+    result2 ==>|Thick Link| end2([End 2])
+    
+    trapezoid ---|Open Link| manual[Manual Check]
+    manual o--o|Circle Ends| review[Review]
+    review <-->|Bi-directional| approve[Approve]
+
+    %% --- Subgraphs ---
+    subgraph Services [Backend Services]
+        direction TB
+        api(API Gateway) --> auth{Auth Service}
+        auth -- Valid --> micro1[Microservice A]
+        auth -- Invalid --> error[Error Handler]
+        
+        subgraph DataLayer [Data Layer]
+            direction LR
+            cache[(Redis Cache)] <--> primary[(Primary DB)]
+        end
+        
+        micro1 --> DataLayer
+    end
+
+    %% Connect main flow to subgraph
+    process --> Services
+
+    %% --- Styling ---
+    %% Define classes using branded colors
+    classDef primary fill:#FFBC52,stroke:#001426,stroke-width:2px,color:#001426;
+    classDef secondary fill:#47A9FF,stroke:#001426,stroke-width:2px,color:#001426;
+    classDef danger fill:#F86262,stroke:#001426,stroke-width:2px,color:#fff;
+    classDef terminal fill:#001426,stroke:#FFBC52,stroke-width:2px,color:#FFF5E6;
+
+    %% Apply classes
+    class start,end1,end2 terminal;
+    class process,subroutine,manual,review,approve primary;
+    class db,circle,asymmetric,parallelogram,trapezoid secondary;
+    class error danger;
+
+    %% Inline styling for containers
+    style Services fill:#001B33,stroke:#B469F2,stroke-width:2px,color:#FFF5E6
+    style DataLayer fill:#000C17,stroke:#47A9FF,stroke-width:1px,color:#FFF5E6
+
+    %% --- Interaction ---
+    click start href "https://mermaid.js.org/syntax/flowchart.html" "Open Documentation"

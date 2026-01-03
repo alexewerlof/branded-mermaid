@@ -1,0 +1,30 @@
+sequenceDiagram
+    box Red Alice & John
+        actor A
+        participant J
+    end
+
+    box Another Group
+        participant B
+        participant C
+    end
+
+    Note right of B: Text in note
+    A->>+J: Hello John, how are you?
+    J->>-A: Great!
+    Note over A,B: A typical interaction
+    loop Every minute
+        A->>B: Hello Bob, how is Charley?
+        B->>C: Hello Charley, how are you?
+    end
+
+    Alice->>Bob: Hello Bob, how are you?
+    autonumber
+    alt is sick
+        Bob->>Alice: Not so good :(
+    else is well
+        Bob->>Alice: Feeling fresh like a daisy
+    end
+    opt Extra response
+        Bob->>Alice: Thanks for asking
+    end

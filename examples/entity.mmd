@@ -1,0 +1,63 @@
+erDiagram
+    %% E-Commerce System Example
+
+    CUSTOMER ||--o{ ORDER : places
+    CUSTOMER {
+        int id PK
+        string first_name
+        string last_name
+        string email UK "Unique email address"
+        string phone
+    }
+
+    ORDER ||--|{ ORDER-ITEM : contains
+    ORDER {
+        int id PK
+        int customer_id FK
+        datetime order_date
+        string status
+        decimal total_amount
+    }
+
+    %% Identifying relationship
+    ORDER-ITEM }|--|| PRODUCT : "refers to"
+    ORDER-ITEM {
+        int order_id PK, FK
+        int product_id PK, FK
+        int quantity
+        decimal unit_price
+    }
+
+    PRODUCT }o--o{ CATEGORY : "belongs to"
+    PRODUCT {
+        int id PK
+        string sku UK
+        string name
+        decimal price
+        int stock_quantity
+    }
+
+    CATEGORY {
+        int id PK
+        string name
+        string description
+    }
+
+    %% One-to-One Relationship
+    CUSTOMER ||--|| ADDRESS : "lives at"
+    ADDRESS {
+        int id PK
+        int customer_id FK
+        string street
+        string city
+        string postal_code
+        string country
+    }
+
+    %% Non-identifying relationship (dashed)
+    PRODUCT }|..|{ SUPPLIER : "supplied by"
+    SUPPLIER {
+        int id PK
+        string company_name
+        string contact_name
+    }
