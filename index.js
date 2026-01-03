@@ -50,7 +50,6 @@ mermaid.initialize({
         edgeLabelBackground: colors.backgroundLighter,
         actorBkg: colors.primary,
         actorBorder: colors.primaryLighter,
-        actorTextColor: colors.primary,
         signalColor: colors.foreground,
         signalTextColor: colors.foreground,
         loopTextColor: colors.purple,
@@ -68,7 +67,7 @@ const editorPane = document.getElementById('editorPane');
 const pasteBtn = document.getElementById('pasteBtn');
 const resizer = document.getElementById('resizer');
 
-const render = async () => {
+async function render() {
     const code = source.value;
     localStorage.setItem(SAVED_INPUT_KEY, code);
     try {
@@ -88,7 +87,11 @@ const render = async () => {
     }
 };
 
-source.addEventListener('input', render);
+let renderTimeout;
+source.addEventListener('input', () => {
+    clearTimeout(renderTimeout);
+    renderTimeout = setTimeout(render, 300);
+});
 
 source.addEventListener('keydown', (e) => {
     if (e.key === 'Tab') {
