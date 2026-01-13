@@ -9,6 +9,7 @@ const EXAMPLES = [
     'flowchart',
     'entity',
     'sankey',
+    'state',
 ]
 
 const colors = {
