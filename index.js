@@ -76,8 +76,6 @@ mermaid.initialize({
 const source = document.getElementById('source');
 const errorDiv = document.getElementById('error');
 const graphDiv = document.getElementById('graphDiv');
-const minimizeBtn = document.getElementById('minimizeBtn');
-const expandBtn = document.getElementById('expandBtn');
 const editorPane = document.getElementById('editorPane');
 const pasteBtn = document.getElementById('pasteBtn');
 const resizer = document.getElementById('resizer');
@@ -214,14 +212,8 @@ zoomSelect.addEventListener('change', () => {
 });
 zoomSelect.dispatchEvent(new Event('change'));
 
-minimizeBtn.addEventListener('click', () => {
-    editorPane.classList.add('collapsed');
-    expandBtn.style.display = 'block';
-});
-
-expandBtn.addEventListener('click', () => {
-    editorPane.classList.remove('collapsed');
-    expandBtn.style.display = 'none';
+previewPane.addEventListener('click', () => {
+    editorPane.classList.toggle('collapsed');
 });
 
 pasteBtn.addEventListener('click', async () => {

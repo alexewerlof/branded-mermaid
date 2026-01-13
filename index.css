@@ -49,20 +49,14 @@ body, html {
     padding: 0.5em;
 }
 
-#expandBtn {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-}
-
 #resizer {
     width: 5px;
-    background: #ddd;
+    background: #3d719f;
     cursor: col-resize;
-}
-
-#resizer:hover {
-    background: #ccc;
+    
+    &:hover {
+        background: #ccc;
+    }
 }
 
 #source {
