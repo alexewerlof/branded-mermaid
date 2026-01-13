@@ -83,6 +83,7 @@ const pasteBtn = document.getElementById('pasteBtn');
 const resizer = document.getElementById('resizer');
 const examplesSelect = document.getElementById('examples');
 const loadExampleBtn = document.getElementById('loadExampleBtn');
+const zoomSelect = document.getElementById('zoomSelect');
 
 examplesSelect.innerHTML = '';
 EXAMPLES.forEach(example => {
@@ -132,6 +133,7 @@ async function render() {
         
         const { svg } = await mermaid.render('mermaid-svg', code);
         graphDiv.innerHTML = svg;
+        graphDiv.firstElementChild.style = ''
     } catch (e) {
         errorDiv.style.display = 'block';
         let msg = e.message;
@@ -201,6 +203,16 @@ source.addEventListener('keydown', (e) => {
         }
     }
 });
+
+zoomSelect.addEventListener('change', () => {
+    console.log('zoomSelect.value', zoomSelect.value)
+    if (zoomSelect.value === 'fit') {
+        graphDiv.classList.add('fit');
+    } else {
+        graphDiv.classList.remove('fit');
+    }
+});
+zoomSelect.dispatchEvent(new Event('change'));
 
 minimizeBtn.addEventListener('click', () => {
     editorPane.classList.add('collapsed');
