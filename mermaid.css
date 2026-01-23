@@ -60,4 +60,12 @@
             }
         }
     }
+
+    .statediagram-note {
+        .label-container path {
+            stroke-width: 0;
+            color: var(--background) !important;
+            fill: var(--purple) !important;
+        }
+    }
 }
